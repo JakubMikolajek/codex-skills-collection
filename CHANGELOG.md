@@ -15,6 +15,9 @@
 - `stm32-hal`: UART ISR example now passes `woken` and yields.
 
 ### Changed
+
+- Updated role defaults in `templates/codex/agents/*.toml`: `planner`/`auditor` from `gpt-6-sol` to `gpt-6.2-sol`, and `builder_backend`/`builder_frontend`/`coordinator` from `gpt-5.6-terra` (retires 2026-12-23) to `gpt-6.1-terra`. `explorer` stays on `gpt-6-luna`.
+- Moved the escalation-only model in `AGENTS.md` from `gpt-6-astra` to `gpt-6.2-astra`, and dropped the cost and benchmark figures that described the older models.
 - `swiftui` now defers to `swiftui-specialist` on framework-level correctness, and notes the SDK 27 `@State` macro and `NavigationView` soft-deprecation.
 - `swift-localization` gained anti-patterns for missing `bundle: #bundle`, `.left`/`.right`, uncommented interpolations, and `String` vs `LocalizedStringResource`.
 - Extended `NATIVE.md` entry criteria, decision table, and combination rules for the new skills; `WORKFLOW.md` `/test` row points Swift testing to NATIVE.
