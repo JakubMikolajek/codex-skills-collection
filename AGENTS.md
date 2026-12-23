@@ -64,14 +64,14 @@ These command-like requests are supported:
 - `/e2e`: Scenario list, Page Object and test implementation guidance, execution report expectations.
 - `/code-quality-check`: Prioritized quality report with concrete action plan.
 - `/debug`: Debug Report (reproduce → isolate → trace → hypothesize → verify) followed by root-cause fix with regression test.
-- `/handoff`: `.codex-handoff.md` with status, in-progress, blocked, decisions, files modified, next steps, open questions. Followed automatically by `/obsidian session`.
+- `/handoff`: `.codex-handoff.md` with status, in-progress, blocked, decisions, files modified, next steps, open questions. Followed automatically by `/obsidian session` in standalone mode; in hybrid mode (Claude orchestrates) include an `OBSIDIAN EVIDENCE` block instead and do not write to the vault.
 - `/changelog`: CHANGELOG block in Keep a Changelog format with version bump recommendation.
 - `/context`: Session Context Block (stack, test runner, package manager, conventions, constraints, uncertainties).
 - `/new-skill`: Scaffolded SKILL.md with quality gates enforced, routing tree updated in same task.
 - `/multi-repo`: Per-repo change plan with contract-owner-first ordering, cross-repo impact map, mandatory handoff.
 - `/test-strategy`: `test-strategy.md` with risk map, test levels per zone, coverage targets, tooling, and quality gates.
 - `/learn`: Appended entries in per-skill `references/failure-patterns.md` and global `skills/routing/FAILURES.md`.
-- `/obsidian <type>`: Markdown note written directly to Obsidian vault — type determines template and destination folder (session → `01-projects/{slug}/sessions/`, adr → `02-adr/`, debug → `04-debug/`, knowledge → `03-skills/domains/`).
+- `/obsidian <type>`: In standalone mode, an English Markdown note written directly to the Obsidian vault; in hybrid mode, only an `OBSIDIAN EVIDENCE` block, never a vault write (see `skills/obsidian-note/references/runtime-modes.md`). Type determines template and destination folder (session → `01-projects/{slug}/sessions/`, adr → `02-adr/`, debug → `04-debug/`, knowledge → `03-skills/domains/`).
 
 ## Downstream Path Resolution Contract
 
@@ -99,7 +99,8 @@ either value in prose.
 
 ### Model Escalation Tier (non-default)
 
-Role defaults in `templates/codex/agents/*.toml` are `gpt-6.2-sol`
+Role defaults in `agents/*.toml` next to this file (bootstrapped `.codex/`
+layout) or `templates/codex/agents/*.toml` (source repo) are `gpt-6.2-sol`
 (`planner`/`auditor`), `gpt-6.1-terra`
 (`builder_backend`/`builder_frontend`/`coordinator`), and `gpt-6-luna`
 (`explorer`).
@@ -290,7 +291,7 @@ Load order:
 3. The task-specific embedded skill(s): `embedded-persistence` (flash writes, counters), `esp-idf-secure-ota` (partitions, signing, OTA), `embedded-connectivity` (Wi-Fi/MQTT/CAN), `embedded-lvgl` (UI), `embedded-debugging` (resets/hangs)
 4. `embedded-testing` (pure/impure split, host tests, fault injection) — before writing code when logic is separable
 5. `security-hardening` (any change touching keys, counters/nonces, signing, TLS, secrets in logs) and `message-queue` / `api-contract` (device↔backend contract)
-6. `code-review` and `/codex:adversarial-review` for changes to counters/nonces, OTA, signing or partitions
+6. `code-review` for changes to counters/nonces, OTA, signing or partitions
 7. `session-learning` (after /implement)
 
 ---

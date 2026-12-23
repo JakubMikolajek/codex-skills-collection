@@ -92,7 +92,7 @@ Debug trace progress:
 - [ ] Step 6: Output Debug Report
 - [ ] Step 7: Write fix addressing confirmed root cause
 - [ ] Step 8: Write regression test
-- [ ] Step 9: Write Obsidian debug note (if debug time > 15 min)
+- [ ] Step 9: Write Obsidian debug note, or emit `OBSIDIAN EVIDENCE` in hybrid mode (if debug time > 15 min)
 ```
 
 ## After Debug Report — Fix Rules
@@ -101,7 +101,7 @@ Debug trace progress:
 - If fix touches more than 3 files: flag as potential architectural issue, recommend `architecture-design`
 - Write a regression test for the confirmed root cause alongside the fix
 - Re-run all related tests after the fix to confirm no secondary regressions
-- After Step 8, invoke `obsidian-note` skill with type `debug` when the investigation took more than ~15 minutes or revealed a non-obvious root cause worth preserving
+- After Step 8, invoke `obsidian-note` skill with type `debug` when the investigation took more than ~15 minutes or revealed a non-obvious root cause worth preserving. In hybrid mode (Claude orchestrates), return an `OBSIDIAN EVIDENCE` block instead of writing (see `obsidian-note`'s `references/runtime-modes.md`)
 
 ## Cannot Reproduce
 

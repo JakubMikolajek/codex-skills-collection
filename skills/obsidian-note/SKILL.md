@@ -245,6 +245,8 @@ number anywhere else; point back to this line instead.
 
 ## Note quality — principles
 
+- **English only**: write all note content in English, whatever language the conversation is in. When updating
+  an older note in another language, add new content in English and leave the rest unless asked to translate it
 - **Specificity over generality**: instead of "fixed MQTT bug" → "Redis SET NX race condition with >1 NestJS instance —
   fix: prefix key with `{instanceId}:`"
 - **Decisions with context**: ADR includes `## Why NOT {alternative}` — this is the most valuable part

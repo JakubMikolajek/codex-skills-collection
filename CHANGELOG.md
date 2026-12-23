@@ -13,9 +13,13 @@
 - `freertos`: stack depth units for ESP-IDF (bytes), task notifications and stream/message buffers, deadlock review procedure, queue ownership/overflow policy, event-group semantics, and a nuanced `portMAX_DELAY` rule instead of a blanket ban.
 - `embedded-toolchain`: added size/reproducibility tracking and release hygiene, plus extra linker-error rows.
 - `stm32-hal`: UART ISR example now passes `woken` and yields.
+- `AGENTS.md` and `debug-trace`: `/handoff`, `/obsidian` and debug notes no longer imply a vault write in hybrid mode; Codex returns an `OBSIDIAN EVIDENCE` block instead.
+- `AGENTS.md`: the role-default path now covers both the bootstrapped (`agents/*.toml`) and source (`templates/codex/agents/*.toml`) layouts.
+- `session-handoff`: the session-note mapping used Polish headings that did not match the English template.
 
 ### Changed
 
+- `obsidian-note`: all note content is now written in English.
 - Updated role defaults in `templates/codex/agents/*.toml`: `planner`/`auditor` from `gpt-6-sol` to `gpt-6.2-sol`, and `builder_backend`/`builder_frontend`/`coordinator` from `gpt-5.6-terra` (retires 2026-12-23) to `gpt-6.1-terra`. `explorer` stays on `gpt-6-luna`.
 - Moved the escalation-only model in `AGENTS.md` from `gpt-6-astra` to `gpt-6.2-astra`, and dropped the cost and benchmark figures that described the older models.
 - `swiftui` now defers to `swiftui-specialist` on framework-level correctness, and notes the SDK 27 `@State` macro and `NavigationView` soft-deprecation.

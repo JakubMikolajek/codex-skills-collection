@@ -208,11 +208,11 @@ this step differently:
 
 When writing directly (standalone mode only), map handoff sections to the
 session note template:
-- **Status** → `## Co zrobiono`
-- **Decisions Made** → `## Decyzje podjęte` (each decision with ADR number if applicable)
-- **Blocked** → `## Blokery`
-- **Next Steps** → `## Następna sesja` (convert to checkboxes)
-- **Observed Patterns** with `PROMOTE`/`WATCH` → add to `## Blokery` as note: `[pattern-watch]`
+- **Status** → `## What was done`
+- **Decisions Made** → `## Decisions made` (each decision with ADR number if applicable)
+- **Blocked** → `## Blockers (unresolved)`
+- **Next Steps** → `## Next session` (convert to checkboxes)
+- **Observed Patterns** with `PROMOTE`/`WATCH` → add to `## Blockers (unresolved)` as note: `[pattern-watch]`
 
 Skip the direct-write path only when: no vault path is configured in
 `obsidian-note` skill, or the user explicitly says "skip obsidian". The
