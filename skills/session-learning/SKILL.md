@@ -1,21 +1,23 @@
 ---
 name: session-learning
-description: Produce a structured learning record after any /implement or /review session. Captures which skills were loaded, what worked, what routing was ambiguous, and what failure patterns were observed. Output feeds both per-skill references/failure-patterns.md and the global routing FAILURES rollup under the repository skill root. Run automatically at the end of every /implement and /review task — no user prompt required.
+description: Produce a structured learning record when a session exposed a problem in the skill system. Captures which skills were loaded, what worked, what routing was ambiguous, and what failure patterns were observed. Output feeds both per-skill references/failure-patterns.md and the global routing FAILURES rollup under the repository skill root. Use when a loaded skill was wrong, missing, or ambiguous, or when the user runs /learn; not after clean runs, and not in delegated runs unless asked.
 ---
 
 # Session Learning
 
-This skill closes the feedback loop on the skill system itself. After every implementation or review session, it records what the agent observed about skill quality, routing accuracy, and failure patterns — so the system improves from real usage rather than speculation.
+This skill closes the feedback loop on the skill system itself. When a session exposes a problem, it records what the agent observed about skill quality, routing accuracy, and failure patterns — so the system improves from real usage rather than speculation.
 
 ## When to Use
 
-- Automatically at the end of every `/implement` or `/review` task
+- On `/learn` or an explicit request
 - After `/debug` when a root cause reveals a missing or incorrect skill section
 - After `/multi-repo` when cross-repo routing decisions were made
 - When the agent notices mid-session that a loaded skill was wrong, incomplete, or ambiguous
 
 ## When NOT to Use
 
+- The run was clean: no skill problem was observed
+- The task was delegated with an `EXECUTION POLICY` block (return a `SKILL GAP` line instead) unless the prompt asks for this skill
 - Session consisted only of answering a question with no file modifications
 - Task was a single-response clarification with no skill loading involved
 - User explicitly says "skip learning" or "no learning record needed"
@@ -246,7 +248,7 @@ Detail: [SKILLS_ROOT]/[skill-name]/references/failure-patterns.md
 # Failure Patterns — [skill-name]
 
 This file is maintained by the `session-learning` skill.
-Entries are appended automatically after /implement and /review sessions.
+Entries are appended by session-learning when a skill problem was observed.
 Human review is required before acting on any CRITICAL or WARN entry.
 
 <!-- entries below, newest last -->

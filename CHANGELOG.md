@@ -19,6 +19,9 @@
 
 ### Changed
 
+- `AGENTS.md`: added an Execution Mode section. A prompt with an `EXECUTION POLICY` block runs as a delegated implementation: no intent, session, vault, learning, or subagent steps unless asked, and skill problems come back as a `SKILL GAP` line. Standalone sessions keep the full workflow.
+- `AGENTS.md`: moved cross-domain recipes and routing examples to `skills/routing/RECIPES.md` (read on demand) and repository-maintenance spawn orders to `docs/multi-agent-workflows.md` (not shipped downstream); merged the two command lists.
+- `session-learning`, `product-intent`, `project-context`, `session-handoff` and `security-hardening` run when their trigger applies instead of after or before every task; context discovery reads one routing branch instead of the whole tree.
 - `obsidian-note`: all note content is now written in English.
 - Updated role defaults in `templates/codex/agents/*.toml`: `planner`/`auditor` from `gpt-6-sol` to `gpt-6.2-sol`, and `builder_backend`/`builder_frontend`/`coordinator` from `gpt-5.6-terra` (retires 2026-12-23) to `gpt-6.1-terra`. `explorer` stays on `gpt-6-luna`.
 - Moved the escalation-only model in `AGENTS.md` from `gpt-6-astra` to `gpt-6.2-astra`, and dropped the cost and benchmark figures that described the older models.

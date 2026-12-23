@@ -184,7 +184,7 @@ This workflow ensures that the agent's pattern recognition feeds the skill syste
 | Omitting files from Files Modified | List every file touched, including config changes |
 | Marking task complete with failing tests | Move to In Progress with test failure noted |
 | Vague Next Steps ("continue the work") | Specific Next Steps ("implement `POST /sessions` endpoint per plan section 3") |
-| Skipping handoff on "small" sessions | Always produce handoff if any file was modified |
+| Leaving unfinished work without a handoff | Produce one whenever work continues in another session |
 | Appending to existing handoff file | Always overwrite — each handoff is a clean snapshot |
 | Extracting patterns from code not read this session | Only report patterns directly observed |
 | Promoting patterns after a single occurrence | Mark as `watch`; promote after 3+ occurrences |

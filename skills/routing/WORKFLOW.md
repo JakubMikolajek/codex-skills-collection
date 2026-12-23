@@ -1,36 +1,9 @@
 # WORKFLOW Branch
 
 ## When to enter this branch
-- Task involves defining a testing strategy before writing any tests
-- Task involves recording skill system failures, routing quality, or missing coverage after a session
-- Task involves code review, architecture design, or implementation planning
-- Task involves codebase analysis, quality checks, or dead code detection
-- Task involves research, task analysis, or context gathering
-- Task involves documentation generation or execution flow artifacts
-- Task involves E2E or unit testing patterns, test framework setup
-- Task involves implementation gap analysis or plan-vs-code comparison
-- Task involves technical context discovery before implementation
-- Task involves creating or extending a skill, updating routing tree
-- Task involves building project context at session start
-- Task involves session wrap-up, handoff, or pause
-- Task involves changelog generation, release prep, or sprint close
-- Task involves changes spanning multiple repositories
-- Task involves debugging, tracing errors, or root cause analysis
-- Task involves resolving an in-progress git merge or rebase conflict
-- Task involves delegating bounded large-context research, exploration, advisory review, support, second opinions, or long log summarization to Antigravity CLI through `agy`
-- Task involves clarifying user goals, writing acceptance criteria, or verifying feature value
-- Task involves security review, hardening, or OWASP compliance check
-- Task involves API contract design, versioning, or breaking change assessment
-- Task involves CI/CD pipeline setup, quality gates, or deployment workflow
-- Task involves observability, logging, metrics, tracing, or alerting
-- Task involves database migration planning, rollback strategy, or zero-downtime schema changes
-- Task involves cross-cutting error handling, retry strategy, or circuit breakers
-- Task involves performance profiling, flamegraph analysis, or latency investigation
-- Task involves feature flag design, rollout strategy, or flag lifecycle
-- Task involves monorepo tooling, Turborepo/Nx setup, or workspace dependency management
-- Task involves GraphQL schema, resolvers, N+1 problem, or subscriptions
-- Task involves retrieving relevant prior knowledge from the Obsidian vault before planning or implementing (a bounded context pack, not a full vault dump)
-- User uses command-style requests: `/research`, `/plan`, `/docs-flow`, `/review`, `/e2e`, `/test`, `/code-quality-check`, `/debug`, `/handoff`, `/changelog`, `/context`, `/new-skill`, `/multi-repo`, `/intent`, `/security`, `/migrate`, `/observe`, `/profile`, `/flags`, `/a11y`, `/graph`, `/learn`, `/test-strategy`
+- Review, planning, analysis, testing strategy, debugging, documentation, session, or release work
+- A cross-cutting concern that no domain branch owns (see the decision tree)
+- A command-style request listed in the decision tree or combination rules
 
 ## When NOT to enter this branch
 - Task is about implementing frontend UI — use FRONTEND
@@ -81,19 +54,21 @@
 | Unclear / cross-cutting workflow task | skills/task-analysis/SKILL.md |
 
 ## Combination rules
-- `product-intent` BEFORE `task-analysis`, `architecture-design` — when feature purpose is unclear
-- `product-intent` BEFORE `/plan` — always, not only when purpose is unclear; skip only for pure infra/refactor tasks
+
+In delegated mode (see `AGENTS.md`), the prompt decides which session, intent, vault, and learning skills run; the rules for those below apply to standalone sessions.
+
+- `product-intent` BEFORE `task-analysis`, `architecture-design`, `/plan` — when a user-facing feature's purpose or acceptance criteria are not stated
 - `test-strategy` BEFORE `unit-testing`, `e2e-testing`, `python-testing` — when no strategy exists for the module
-- `session-learning` AFTER every `/implement` and `/review` — automatic, no user prompt needed
+- `session-learning` AFTER a task where a skill was wrong, missing, or ambiguous, or on request
 - `session-learning` AFTER `session-handoff` when both run in the same session close
-- `security-hardening` DURING every backend code review — supplement `code-review` on all backend tasks
+- `security-hardening` DURING backend code review that touches auth, input handling, secrets, or exposed endpoints
 - `migration-strategy` BEFORE any `sql-and-database` task changing existing production tables
 - `observability` BEFORE any service ships to production for the first time
 - `debug-trace` BEFORE any fix or patch implementation
 - `project-context` BEFORE `architecture-design`, `code-review`, `implementation-gap-analysis`, `multi-repo`
 - `knowledge-retrieval` BEFORE `architecture-design` or `/plan` when the project has an established vault — pull a bounded context pack before proposing a design, don't rediscover decisions the vault already recorded
 - `knowledge-retrieval` runs standalone under Codex-only mode; in a hybrid Claude+Codex session, Claude orchestrates it before task compilation and decides what reaches the delegation prompt — see `skills/knowledge-retrieval/SKILL.md`
-- `session-handoff` AFTER any completed implementation or review session
+- `session-handoff` at session end when work continues later or someone else picks it up
 - `obsidian-note` AFTER `session-handoff` — always, automatically (session note; writes directly only in standalone mode, emits `OBSIDIAN EVIDENCE` instead in hybrid mode — see `obsidian-note`'s `references/runtime-modes.md`)
 - `obsidian-note` AFTER `debug-trace` — when debug time > 15 min or non-obvious root cause (debug note; same standalone/hybrid mode split applies)
 - `obsidian-note` when ADR is decided during `architecture-design` — write ADR note to vault (same standalone/hybrid mode split applies)
@@ -127,4 +102,4 @@
 - Large-context research, exploratory reading, advisory review, support, second opinions, or long log summarization -> `antigravity-delegate`; Codex still owns implementation, security-sensitive work, and final review
 - `/multi-repo` → `multi-repo` + `project-context` (per repo) + `session-handoff` at end
 - Tauri desktop tasks crossing React + Rust boundaries → `skills/routing/TAURI.md` first, then pair with workflow skills as needed (`architecture-design`, `code-review`, `debug-trace`)
-- `technical-context-discovery` — always load before implementation tasks from any branch
+- `technical-context-discovery` before non-trivial implementation tasks from any branch

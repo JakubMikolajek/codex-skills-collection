@@ -31,7 +31,7 @@ Discovery progress:
 **ALWAYS check first** for existing project instructions in the repository:
 
 - Search for `AGENTS.md` — check `.codex/AGENTS.md` first (primary location in bootstrapped projects), then repo root as fallback.
-- If `AGENTS.md` contains a Skill Routing table, also read the `skills/routing/*.md` branch files (relative to `AGENTS.md`'s directory) to understand the full routing tree.
+- If `AGENTS.md` contains a Skill Routing table, read only the `skills/routing/*.md` branch file that matches the task (relative to `AGENTS.md`'s directory). In a delegated run that already names its skills, skip the routing files.
 - Search for `*.instructions.md` files in relevant directories (e.g., `src/`, `tests/`, `e2e/`, `backend/`, feature-specific folders).
 - Search for Codex-related project guidance folders or files if present.
 

@@ -16,6 +16,7 @@ This skill provides a systematic approach for building project understanding at 
 
 ## When NOT to Use
 
+- Task was delegated with an `EXECUTION POLICY` block, unless the prompt asks for this skill
 - Task is a simple one-line answer or clarification question — do not run full context discovery
 - Session Context Block was already produced in the current session and no branch/repo switch occurred
 - Task explicitly says "skip context" or provides all context inline
@@ -36,7 +37,7 @@ Read in this order, stopping once the Session Context Block can be filled:
 1. Root manifest: `package.json` / `pubspec.yaml` / `build.gradle` / `Cargo.toml` (whichever exists)
 2. `README.md` at repo root
 3. `AGENTS.md` — check `.codex/AGENTS.md` first (primary location in bootstrapped projects), then repo root as fallback. Read the Skill Routing table and path convention note.
-4. `skills/routing/` branch files (relative to `AGENTS.md`'s directory) — extract active skills and combination rules
+4. The one `skills/routing/` branch file (relative to `AGENTS.md`'s directory) that matches the task, not the whole tree
 5. Folder structure — max 2 levels deep
 6. One representative source file per detected layer (e.g. one component, one service, one test)
 
@@ -100,15 +101,15 @@ Assemble the block. Mark anything confirmed from fewer than 2 sources as an open
 |---|---|
 | Inferring framework version from one import | Check manifest file for declared version |
 | Stating convention as fact from one file sample | Mark as "observed in N files, unconfirmed" |
-| Skipping context on "simple" tasks | Always run — simple tasks break conventions too |
+| Skipping conventions on "simple" tasks | At least read the affected files and their neighbours first |
 | Writing Session Context Block mid-response | Always place it at the top, before any work |
 | Resolving conflicting signals silently | List conflict in Open Uncertainties |
 | Reading every file in the repo | Stop after 5 representative files — enough to fill the block |
 
 ## Connected Skills
 
-- `architecture-design` — always run project-context first
-- `code-review` — always run project-context first
+- `architecture-design` — run project-context first in standalone sessions
+- `code-review` — run project-context first in standalone sessions
 - `multi-repo` — run project-context per repo before cross-repo work
 - `session-handoff` — handoff document should include Session Context Block
 - `technical-context-discovery` — project-context is the session-start complement to technical-context-discovery's per-task focus
